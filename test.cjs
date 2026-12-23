@@ -1,0 +1,8 @@
+const vm=require('node:vm'),assert=require('node:assert')
+const code=require('fs').readFileSync('app.js','utf8')
+const {stats,activity}=vm.runInNewContext(code.slice(code.indexOf('const day'),code.indexOf('async function profile'))+';({stats,activity})')
+const s=stats([2,6,1].map(n=>({language:n===1?null:'Python',stargazers_count:n})))
+assert.equal(s.stars,9);assert.equal(s.languages[0][1],2);assert.equal(s.top[0].stargazers_count,6)
+assert.equal(stats([]).stars,0)
+assert.equal(activity([]).split('<div').length,85)
+assert(activity([{created_at:new Date().toISOString()}]).includes('1 events'))
